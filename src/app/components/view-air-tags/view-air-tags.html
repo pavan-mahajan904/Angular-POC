@@ -1,0 +1,45 @@
+<div class="view-air-tags-container">
+  <h1 class="page-title">View Air Tags</h1>
+
+  @if (airTags.length === 0) {
+    <div class="empty-state">
+      <p>No air tags created yet.</p>
+      <p>Create your first air tag from the "Create Air Tags" page.</p>
+    </div>
+  } @else {
+    <div class="tags-table-container">
+      <table class="tags-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Despatch Type</th>
+            <th>Destination</th>
+            <th>Flight</th>
+            <th>Weight (kg)</th>
+            <th>SIS Day</th>
+            <th>Routing</th>
+            <th>Created At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (tag of airTags; track tag.id) {
+            <tr>
+              <td>{{ tag.id }}</td>
+              <td>{{ tag.despatchType }}</td>
+              <td>{{ tag.destination }}</td>
+              <td>{{ tag.flight.flightNumber }}</td>
+              <td>{{ tag.weight }}</td>
+              <td>{{ tag.sisDay }}</td>
+              <td>{{ tag.routing }}</td>
+              <td>{{ formatDate(tag.createdAt) }}</td>
+              <td>
+                <button class="delete-btn" (click)="deleteTag(tag.id)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

@@ -1,0 +1,345 @@
+.create-air-tags-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #ffffff;
+  min-height: calc(100vh - 200px);
+}
+
+.back-link {
+  margin-bottom: 8px;
+}
+
+.back-link a {
+  color: #0066cc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.back-link a:hover {
+  text-decoration: underline;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #333;
+  text-decoration: underline;
+}
+
+.form-section {
+  margin-bottom: 25px;
+}
+
+/* Destination and Flight Container - Side by Side Layout */
+.destination-flight-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 25px;
+}
+
+.destination-section,
+.flight-section {
+  margin-bottom: 0;
+}
+
+/* Destination Section with border radius */
+.destination-section {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  background-color: #fafafa;
+}
+
+/* Responsive: Stack on smaller screens */
+@media (max-width: 1024px) {
+  .destination-flight-container {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .destination-section,
+  .flight-section {
+    margin-bottom: 25px;
+  }
+}
+
+.section-label {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.type-button,
+.group-button,
+.day-button,
+.routing-button {
+  padding: 8px 16px;
+  border: 2px solid #ccc;
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+/* Destination Section - Group Buttons with more rounded corners */
+.destination-section .group-button {
+  border-radius: 8px;
+}
+
+.type-button:hover,
+.group-button:hover,
+.day-button:hover,
+.routing-button:hover {
+  border-color: #0066cc;
+  background-color: #f0f7ff;
+}
+
+.type-button.active,
+.group-button.active,
+.day-button.active,
+.routing-button.active {
+  background-color: #0066cc;
+  color: #fff;
+  border-color: #0066cc;
+  font-weight: 600;
+}
+
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  max-width: 100%;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.destination-button {
+  padding: 8px 12px;
+  border: 2px solid #ccc;
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.destination-button:hover {
+  border-color: #0066cc;
+  background-color: #f0f7ff;
+}
+
+.destination-button.active {
+  background-color: #0066cc;
+  color: #fff;
+  border-color: #0066cc;
+  font-weight: 600;
+}
+
+.flight-table-container {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  max-height: 400px;
+  overflow-y: auto;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  width: 100%;
+}
+
+.flight-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+
+.flight-table thead {
+  background-color: #f5f5f5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.flight-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #ddd;
+  font-size: 14px;
+}
+
+.flight-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.flight-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.flight-table tbody tr:hover {
+  background-color: #f0f7ff;
+}
+
+.flight-table tbody tr.selected {
+  background-color: #0066cc;
+  color: #fff;
+}
+
+.weight-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.weight-input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  width: 200px;
+}
+
+.save-print-button {
+  padding: 12px 24px;
+  background-color: #0066cc;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  transition: background-color 0.3s;
+  margin-top: 0;
+}
+
+.save-print-button:hover {
+  background-color: #0052a3;
+}
+
+.print-icon {
+  font-size: 18px;
+}
+
+.read-scale-link {
+  color: #0066cc;
+  text-decoration: none;
+  font-size: 14px;
+  width: fit-content;
+  display: block;
+  margin-top: 0;
+}
+
+.read-scale-link:hover {
+  text-decoration: underline;
+}
+
+.blank-tag-section {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 0;
+}
+
+.blank-tag-input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 50px;
+  text-align: center;
+}
+
+.print-blank-button {
+  padding: 8px 16px;
+  background-color: #fff;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.print-blank-button:hover {
+  background-color: #f5f5f5;
+  border-color: #0066cc;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.action-buttons-left {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.action-buttons .summary-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  padding: 10px 20px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #333;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.action-btn:hover {
+  background-color: #f5f5f5;
+  border-color: #0066cc;
+}
+
+.summary-btn {
+  background-color: #0066cc;
+  color: #fff;
+  border-color: #0066cc;
+  font-weight: 600;
+  padding: 12px 30px;
+  white-space: nowrap;
+}
+
+.summary-btn:hover {
+  background-color: #0052a3;
+}
+

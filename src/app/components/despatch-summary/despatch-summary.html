@@ -1,0 +1,90 @@
+<div class="despatch-summary-container">
+  <h1 class="page-title">Despatch Summary</h1>
+
+  @if (airTags.length === 0) {
+    <div class="empty-state">
+      <p>No air tags to summarize.</p>
+    </div>
+  } @else {
+    <div class="summary-cards">
+      <div class="summary-card">
+        <h3>Total Tags</h3>
+        <p class="summary-value">{{ summary.totalTags }}</p>
+      </div>
+      <div class="summary-card">
+        <h3>Total Weight</h3>
+        <p class="summary-value">{{ summary.totalWeight.toFixed(2) }} kg</p>
+      </div>
+    </div>
+
+    <div class="breakdown-sections">
+      <section class="breakdown-section">
+        <h2>By Despatch Type</h2>
+        <div class="breakdown-list">
+          @for (type of getObjectKeys(summary.byDespatchType); track type) {
+            <div class="breakdown-item">
+              <span class="breakdown-label">{{ type }}:</span>
+              <span class="breakdown-value">{{ summary.byDespatchType[type] }}</span>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="breakdown-section">
+        <h2>By Destination</h2>
+        <div class="breakdown-list">
+          @for (dest of getObjectKeys(summary.byDestination); track dest) {
+            <div class="breakdown-item">
+              <span class="breakdown-label">{{ dest }}:</span>
+              <span class="breakdown-value">{{ summary.byDestination[dest] }}</span>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="breakdown-section">
+        <h2>By Flight</h2>
+        <div class="breakdown-list">
+          @for (flight of getObjectKeys(summary.byFlight); track flight) {
+            <div class="breakdown-item">
+              <span class="breakdown-label">{{ flight }}:</span>
+              <span class="breakdown-value">{{ summary.byFlight[flight] }}</span>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+
+    <section class="detailed-table-section">
+      <h2>All Tags</h2>
+      <div class="tags-table-container">
+        <table class="tags-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Despatch Type</th>
+              <th>Destination</th>
+              <th>Flight</th>
+              <th>Weight (kg)</th>
+              <th>SIS Day</th>
+              <th>Routing</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (tag of airTags; track tag.id) {
+              <tr>
+                <td>{{ tag.id }}</td>
+                <td>{{ tag.despatchType }}</td>
+                <td>{{ tag.destination }}</td>
+                <td>{{ tag.flight.flightNumber }}</td>
+                <td>{{ tag.weight }}</td>
+                <td>{{ tag.sisDay }}</td>
+                <td>{{ tag.routing }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</div>

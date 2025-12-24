@@ -1,0 +1,153 @@
+<div class="create-air-tags-container">
+  <div class="back-link">
+    <a href="javascript:void(0)" (click)="goBack()">Back</a>
+  </div>
+  
+  <h1 class="page-title">Create Domestic Air Tags</h1>
+  <section class="form-section">
+    <h3 class="section-label">Despatch Type</h3>
+    <div class="button-group">
+      @for (type of despatchTypes; track type) {
+        <button 
+          type="button"
+          class="type-button"
+          [class.active]="selectedDespatchType === type"
+          (click)="selectedDespatchType = type">
+          {{ type }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <div class="destination-flight-container">
+    <section class="form-section destination-section">
+      <h3 class="section-label">Destination</h3>
+      <div class="button-group">
+        @for (group of destinationGroups; track group) {
+          <button 
+            type="button"
+            class="group-button"
+            [class.active]="selectedGroup === group"
+            (click)="onGroupChange(group)">
+            Group {{ group }}
+          </button>
+        }
+      </div>
+      <div class="destinations-grid">
+        @for (dest of destinations; track dest.id) {
+          <button 
+            type="button"
+            class="destination-button"
+            [class.active]="selectedDestination?.id === dest.id"
+            (click)="selectDestination(dest)">
+            {{ dest.name }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <!-- Flight Section - Right -->
+    <section class="form-section flight-section">
+      <h3 class="section-label">Flight</h3>
+      <div class="flight-table-container">
+        <table class="flight-table">
+          <thead>
+            <tr>
+              <th>Flight</th>
+              <th>Shuttle Departure</th>
+              <th>DOW</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (flight of flights; track flight.id) {
+              <tr 
+                [class.selected]="selectedFlight?.id === flight.id"
+                (click)="selectFlight(flight)">
+                <td>{{ flight.flightNumber }}</td>
+                <td>{{ flight.date }}, {{ flight.shuttleDeparture }}</td>
+                <td>{{ flight.dayOfWeek }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Weight Section -->
+  <section class="form-section">
+    <h3 class="section-label">Weight (kg)</h3>
+    <div class="weight-section">
+      <input 
+        type="number" 
+        class="weight-input"
+        [(ngModel)]="weight"
+        placeholder="Enter weight"
+        step="0.01"
+        min="0">
+      <button 
+        type="button"
+        class="save-print-button"
+        (click)="saveAndPrintTag()">
+        <span class="print-icon">🖨️</span> Save and Print Tag
+      </button>
+      <a href="javascript:void(0)" class="read-scale-link" (click)="readScale()">Read Scale</a>
+      <div class="blank-tag-section">
+        <input 
+          type="number" 
+          class="blank-tag-input"
+          [(ngModel)]="blankTagCount"
+          min="1"
+          max="100">
+        <button 
+          type="button"
+          class="print-blank-button"
+          (click)="printBlankTag()">
+          Print Blank Tag
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h3 class="section-label">SIS Day</h3>
+    <div class="button-group">
+      @for (day of sisDays; track day) {
+        <button 
+          type="button"
+          class="day-button"
+          [class.active]="selectedSisDay === day"
+          (click)="selectedSisDay = day">
+          {{ day }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Routing Section -->
+  <section class="form-section">
+    <h3 class="section-label">Routing</h3>
+    <div class="button-group">
+      @for (option of routingOptions; track option) {
+        <button 
+          type="button"
+          class="routing-button"
+          [class.active]="selectedRouting === option"
+          (click)="selectedRouting = option">
+          {{ option }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <div class="action-buttons-left">
+      <button type="button" class="action-btn cancel-btn" (click)="cancelTag()">Cancel Tag</button>
+      <button type="button" class="action-btn reprint-btn" (click)="reprintTag()">Reprint Tag</button>
+      <button type="button" class="action-btn cancel-flight-btn" (click)="cancelFlight()">Cancel Flight</button>
+      <button type="button" class="action-btn reset-btn" (click)="resetForm()">Reset</button>
+    </div>
+    <button type="button" class="action-btn summary-btn" (click)="goToDespatchSummary()">Despatch Summary</button>
+  </div>
+</div>

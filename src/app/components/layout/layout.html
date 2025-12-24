@@ -1,0 +1,68 @@
+<div class="layout-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="breadcrumb">{{ breadcrumb }}</div>
+      <div class="logo-section">
+        <div class="logo-text">CANADA POST POSTES CANADA</div>
+        <div class="system-title">Flight Despatch Bill System</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-actions">
+        <button class="lang-toggle" (click)="toggleLanguage()">{{ language }}</button>
+        <span class="user-name">{{ userName }}</span>
+        <a href="#" class="support-link">Support</a>
+        <a href="#" class="guide-link">User Guide</a>
+      </div>
+      <div class="origin-facility">
+        <label>Origin Facility:</label>
+        <select [(ngModel)]="originFacility" class="facility-select">
+          <option value="HOA1A1-Name">HOA1A1-Name</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        @for (item of menuItems; track item.label) {
+          <div class="nav-item">
+            @if (item.children && item.children.length > 0) {
+              <div class="nav-parent" (click)="toggleMenu(item)">
+                <span>{{ item.label }}</span>
+                <span class="caret">{{ item.expanded ? '▲' : '▼' }}</span>
+              </div>
+              @if (item.expanded) {
+                <div class="nav-children">
+                  @for (child of item.children; track child.route) {
+                    <a 
+                      [routerLink]="child.route" 
+                      routerLinkActive="active"
+                      class="nav-child">
+                      {{ child.label }}
+                    </a>
+                  }
+                </div>
+              }
+            } @else {
+              <a 
+                [routerLink]="item.route" 
+                routerLinkActive="active"
+                class="nav-link">
+                {{ item.label }}
+              </a>
+            }
+          </div>
+        }
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
